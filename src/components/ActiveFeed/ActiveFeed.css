@@ -1,0 +1,40 @@
+.active-feed__details {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: 0.5rem 1rem;
+  align-items: start;
+  grid-template-areas:
+    "thumb title"
+    "thumb status"
+  ;
+}
+
+.feed-details__thumb {
+  grid-area: thumb;
+  border-radius: var(--border-radius);
+}
+
+.feed-details__title {
+  grid-area: title;
+  align-self: end;
+  color: var(--palette-neutral-100);
+}
+
+.feed-details__status {
+  grid-area: status;
+  align-self: start;
+  font-size: 0.8rem;;
+}
+
+.active-feed__stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  font-size: 0.8rem;
+  color: var(--palette-neutral-400);
+}
+
+.active-feed__stats span:nth-child(odd) {
+  font-weight: var(--font-weight-medium);
+}

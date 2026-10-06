@@ -1,0 +1,79 @@
+# Vest CCTV
+
+Vest CCTV is a web-based traffic camera viewer for the Bergen area. It collects live HLS video streams from several local and public sources and presents them in a simple, responsive interface.
+
+## Features
+
+- Watch live traffic camera feeds from the Bergen area
+- Choose a camera from a thumbnail-based sidebar
+- See which source provides each stream
+- View stream status, resolution, and estimated bitrate
+- Open the source's original traffic-camera page
+- Responsive single-camera layout
+
+The camera list currently includes locations along E16, E39, rv.555, and around Askøy, Sotra, Haukeland, Danmarksplass, and other Bergen-area routes.
+
+## Sources
+
+Vest CCTV is an aggregator and does not operate the camera feeds. Streams and thumbnails are sourced from:
+
+- [Bergens Tidende](https://www.bt.no/emne/webkamera)
+- [Vestnytt](https://www.vestnytt.no/nyheter/i/Ooylk3/vestnytt-sine-trafikkamera-langs-rv-555)
+- [Statens vegvesen](https://www.vegvesen.no/trafikk/hvaskjer)
+- [Askøyværingen](https://www.av-avis.no/nyheter/i/yEj5xg/trafikken-direkte)
+
+Availability, quality, and copyright remain with the respective providers.
+
+## Technology
+
+- React 19
+- TypeScript
+- Vite 8
+- Video.js React components
+- HLS.js
+- pnpm
+
+## Development
+
+Node.js 24 or newer is recommended.
+
+```bash
+pnpm install
+pnpm dev
+```
+
+The development server is served by Vite and prints its local URL in the terminal.
+
+## Build and preview
+
+```bash
+pnpm build
+pnpm preview
+```
+
+The production build is written to `dist/`.
+
+## Thumbnail generation
+
+The project includes a script that captures one JPEG thumbnail for each configured camera feed.
+
+```bash
+pnpm generate-thumbnails
+```
+
+This generates a 1280×720 JPEG in `public/thumbs/` for every feed, using the feed ID as the filename. To update one feed only, pass its ID:
+
+```bash
+pnpm generate-thumbnails -- straumsundet
+```
+
+The script reuses one browser page and HLS video element, waits five seconds of decoded playback for each feed, and saves screenshots as `FEED_ID.jpg`.
+
+Requirements:
+
+- Node.js 24 or newer
+- Chromium, Chrome, or Edge available on `PATH`, or `CHROMIUM_PATH` set to the executable path
+
+## Deployment
+
+A GitHub Actions workflow builds the Vite application and deploys `dist/` to GitHub Pages when changes are pushed to `main`.

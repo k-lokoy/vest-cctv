@@ -1,0 +1,25 @@
+.header {
+  grid-area: header;
+  display: grid;
+  align-items: center;
+  grid-template-columns: auto auto 1fr auto;
+  gap: 1rem;
+  border-bottom: 1px solid var(--palette-neutral-700);
+}
+
+.logo {
+  padding-right: 1rem;
+  border-right: 2px solid var(--palette-neutral-700);
+}
+
+.header-actions {
+  grid-column: 4 / 5;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.date {
+  font-size: 0.8rem;
+  line-height: 2;
+}

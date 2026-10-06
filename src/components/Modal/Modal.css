@@ -1,0 +1,76 @@
+.modal-backdrop {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgb(0 0 0 / 65%);
+}
+
+.modal {
+  position: relative;
+  width: min(100%, 32rem);
+  padding: 2rem;
+  border: 1px solid var(--palette-neutral-700);
+  border-radius: var(--border-radius);
+  background: var(--palette-neutral-900);
+  box-shadow: 0 1rem 3rem rgb(0 0 0 / 35%);
+}
+
+.modal h2 {
+  margin: 0 4rem 1rem 0;
+  color: var(--palette-neutral-100);
+}
+
+.modal p {
+  color: var(--palette-neutral-400);
+}
+
+.modal-trigger {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 0;
+  border-radius: var(--border-radius);
+  color: var(--palette-neutral-300);
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+}
+
+.modal-trigger:hover,
+.modal-close:hover {
+  background: var(--palette-neutral-700);
+}
+
+.modal-trigger:focus-visible,
+.modal-close:focus-visible {
+  outline: 2px solid var(--palette-blue-400);
+  outline-offset: 2px;
+}
+
+.modal-trigger svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+
+.modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  padding: 0.5em 0.75em;
+  border: 0;
+  border-radius: var(--border-radius);
+  color: var(--palette-neutral-300);
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.8rem;
+}

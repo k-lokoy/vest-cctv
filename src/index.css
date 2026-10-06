@@ -1,0 +1,131 @@
+:root{
+  /* Neutral */
+  --palette-neutral-950: #0B1220;
+  --palette-neutral-900: #101A2A;
+  --palette-neutral-850: #111C2C;
+  --palette-neutral-800: #162235;
+  --palette-neutral-750: #1B2A40;
+  --palette-neutral-700: #202E43;
+  --palette-neutral-600: #263A56;
+  --palette-neutral-500: #8292A9;
+  --palette-neutral-400: #B5C2D5;
+  --palette-neutral-300: #C5D4EA;
+  --palette-neutral-100: #F4F7FC;
+
+  /* Blue */
+  --palette-blue-900: #162F59;
+  --palette-blue-800: #1D3F78;
+  --palette-blue-700: #2463D8;
+  --palette-blue-600: #3478F6;
+  --palette-blue-500: #4789FF;
+  --palette-blue-400: #6EA3FF;
+
+  /* Green */
+  --palette-green-900: #123B32;
+  --palette-green-500: #32D583;
+
+  /* Yellow */
+  --palette-yellow-500: #F5B942;
+
+  /* Red */
+  --palette-red-500: #F04452;
+
+  /* Additional */
+  --palette-info-500: #55A6FF;
+
+  /* Font */
+  --font-family-base: 'Inter', sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Borders */
+  --border-radius: 8px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  line-height: 1;
+}
+
+html, body, #root {
+  width: 100vw;
+  height: 100vh;
+  min-height: 100vh;
+}
+
+body {
+  background-color: var(--palette-neutral-950);
+  color: var(--palette-neutral-400);
+  font-family: var(--font-family-base);
+  font-weight: var(--font-weight-regular);
+  scrollbar-color: var(--palette-neutral-700) var(--palette-neutral-950);
+  scrollbar-width: thin;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--palette-neutral-950);
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--palette-neutral-700);
+  border: 2px solid var(--palette-neutral-950);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--palette-neutral-600);
+}
+
+a {
+  color: var(--palette-neutral-400);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+img {
+  max-width: 100%;
+  vertical-align: middle;
+}
+
+p {
+  line-height: 1.5;
+  margin-bottom: 1em;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--palette-neutral-100);
+}
+
+h1 {
+  font-size: 1.8rem;
+}
+
+h2 {
+  font-size: 1.2rem;
+  font-weight: var(--font-weight-regular);
+  color: var(--palette-neutral-400);
+}
+
+h3 {
+  font-size: 1rem;
+  font-weight: var(--font-weight-medium);
+  margin-top: 0.5em;
+  margin-bottom: 0.75em;
+}
