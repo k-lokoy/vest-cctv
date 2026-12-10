@@ -152,6 +152,14 @@ const locations = [
     type: EMBED_TYPES.VIDEO_JS,
     lat: 0,
     lon: 0
+  },
+  {
+    id: 'storavatn-1',
+    title: 'Storavatnet',
+    src: 'https://kamera.vegvesen.no/public/3001168_1/hls_1_stream_1_orig.m3u8',
+    type: EMBED_TYPES.VIDEO_JS,
+    lat: 0,
+    lon: 0
   }
 ]
 
