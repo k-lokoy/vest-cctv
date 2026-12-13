@@ -2,18 +2,37 @@
   grid-area: header;
   display: grid;
   align-items: center;
-  grid-template-columns: auto auto 1fr auto;
-  gap: 1rem;
+  grid-template-columns: auto 1fr;
+  gap: 0.5rem 1rem;
   border-bottom: 1px solid var(--palette-neutral-700);
+  grid-template-areas:
+    "logo title"
+    "actions actions"
+  ;
+}
+
+@media (min-width: 768px) {
+  .header {
+    gap: 1rem;
+    grid-template-columns: auto auto 1fr auto;
+    grid-template-areas:
+    "logo title . actions"
+  ;
+  }
 }
 
 .logo {
+  grid-area: logo;
   padding-right: 1rem;
   border-right: 2px solid var(--palette-neutral-700);
 }
 
+.title {
+  grid-area: title;
+}
+
 .header-actions {
-  grid-column: 4 / 5;
+  grid-area: actions;
   display: flex;
   align-items: center;
   gap: 0.75rem;

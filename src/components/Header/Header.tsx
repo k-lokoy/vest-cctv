@@ -39,7 +39,7 @@ export const Header = function() {
   return (
     <header className="header">
       <h1 className="logo">Vest CCTV</h1>
-      <h2>{title}</h2>
+      <h2 className="title">{title}</h2>
       <div className="header-actions">
         <span className="date">{dateFormatter.format(now)}</span>
         <Modal
