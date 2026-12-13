@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://vest-cctv.lokoydesign.com/sitemap.xml
