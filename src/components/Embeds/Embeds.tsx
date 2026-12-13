@@ -1,5 +1,5 @@
 import { HlsJsVideo } from "@videojs/react/media/hlsjs-video"
-import { LiveVideoPlayer, LiveVideoSkin } from "@videojs/react/live-video"
+import { LiveVideoPlayer } from "@videojs/react/live-video"
 import { useStore } from "../../store/useStore";
 import type { Feed } from "../Feeds/types";
 import './Embeds.css'
@@ -52,7 +52,7 @@ const Embed = function({feed}: { feed: Feed | undefined }) {
 
   return (
     <LiveVideoPlayer title={feed.title}>
-      <LiveVideoSkin style={{ width: "100%", height: "100%", borderRadius: "16px", overflow: 'hidden' }}>
+      <div className="embed-video">
         <HlsJsVideo
           src={feed.src}
           autoPlay
@@ -72,7 +72,7 @@ const Embed = function({feed}: { feed: Feed | undefined }) {
           onTimeUpdate={updateMetadata}
           onProgress={updateMetadata}
         />
-      </LiveVideoSkin>
+      </div>
     </LiveVideoPlayer>
   )
 }
