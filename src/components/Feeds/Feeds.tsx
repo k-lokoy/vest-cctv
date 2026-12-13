@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useStore } from "../../store/useStore";
 import { feeds } from "./feeds"
 import './Feeds.css'
@@ -6,8 +6,9 @@ import { FeedIndicator } from "../FeedIndicator/FeedIndicator";
 
 export const Feeds = function() {
   const store = useStore();
+  const { activeFeeds, mode, setActiveFeeds } = store;
   const [search, setSearch] = useState("");
-  const activeFeedIds = useMemo(() => store.activeFeeds.map((feed) => feed.id), [store.activeFeeds]);
+  const activeFeedIds = useMemo(() => activeFeeds.map((feed) => feed.id), [activeFeeds]);
   const filteredFeeds = useMemo(() => {
     const query = search.trim().toLocaleLowerCase();
 
@@ -15,6 +16,41 @@ export const Feeds = function() {
       `${feed.title} ${feed.source.name}`.toLocaleLowerCase().includes(query)
     );
   }, [search]);
+
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (!event.ctrlKey || (event.key !== "ArrowDown" && event.key !== "ArrowUp")) return;
+
+      const target = event.target;
+      if (
+        target instanceof HTMLElement
+        && (target.isContentEditable || target.closest("input, textarea, select"))
+      ) {
+        return;
+      }
+
+      if (filteredFeeds.length === 0) return;
+
+      event.preventDefault();
+      const currentIndex = filteredFeeds.findIndex((feed) => feed.id === activeFeeds[0]?.id);
+      const direction = event.key === "ArrowDown" ? 1 : -1;
+      const pageSize = mode === "multi"
+        ? Math.min(Math.max(activeFeeds.length, 1), filteredFeeds.length)
+        : 1;
+      const startIndex = currentIndex < 0
+        ? direction > 0 ? 0 : filteredFeeds.length - pageSize
+        : currentIndex;
+      const nextStartIndex = (startIndex + direction * pageSize + filteredFeeds.length) % filteredFeeds.length;
+      const nextFeeds = Array.from({ length: pageSize }, (_, index) =>
+        filteredFeeds[(nextStartIndex + index) % filteredFeeds.length]
+      );
+
+      setActiveFeeds(nextFeeds);
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [activeFeeds, filteredFeeds, mode, setActiveFeeds]);
 
   return (<div className="feeds-container">
     <h3>Kameraer ({filteredFeeds.length})</h3>

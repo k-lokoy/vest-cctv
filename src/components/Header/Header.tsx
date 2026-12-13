@@ -62,6 +62,11 @@ export const Header = function() {
             Velg et kamera fra listen for å se det alene. Videostrømmene leveres av de respektive
             kildene.
           </p>
+          <p>
+            Bruk Ctrl + ↓ for å gå til neste kamera og Ctrl + ↑ for å gå til forrige.
+            Listen starter på nytt fra begynnelsen eller slutten når du passerer kanten.
+            Snarveiene følger aktive søkeresultater og fungerer ikke mens du skriver i et tekstfelt.
+          </p>
         </Modal>
       </div>
     </header>
