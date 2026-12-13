@@ -1,12 +1,33 @@
-import { useCallback, useState, type ReactNode } from "react"
+import { useCallback, useEffect, useState, type ReactNode } from "react"
 import { StoreContext, type FeedTelemetry, type Mode } from "./StoreContext"
 import type { Feed } from "../components/Feeds/types";
 import { feeds } from "../components/Feeds/feeds";
 
+const ACTIVE_FEEDS_STORAGE_KEY = "activeFeedIds";
+
+const getInitialActiveFeeds = (): Feed[] => {
+  const savedFeedIds = localStorage.getItem(ACTIVE_FEEDS_STORAGE_KEY);
+  if (savedFeedIds === null) return [feeds[0]];
+
+  const savedFeeds = savedFeedIds
+    .split("|")
+    .map((id) => feeds.find((feed) => feed.id === id))
+    .filter((feed): feed is Feed => feed !== undefined);
+
+  return savedFeeds.length > 0 ? savedFeeds : [feeds[0]];
+};
+
 export const StoreProvider = function({children}: {children: ReactNode}) {
-  const [mode, setMode] = useState<Mode>('single');
-  const [activeFeeds, setActiveFeeds] = useState<Feed[]>([feeds[0]])
+  const [activeFeeds, setActiveFeeds] = useState<Feed[]>(getInitialActiveFeeds)
+  const [mode, setMode] = useState<Mode>(() => activeFeeds.length > 1 ? 'multi' : 'single');
   const [feedTelemetry, setFeedTelemetry] = useState<Record<string, FeedTelemetry>>({});
+
+  useEffect(() => {
+    localStorage.setItem(
+      ACTIVE_FEEDS_STORAGE_KEY,
+      activeFeeds.map((feed) => feed.id).join("|"),
+    );
+  }, [activeFeeds]);
 
   const updateFeedTelemetry = useCallback((feedId: string, telemetry: Partial<FeedTelemetry>) => {
     setFeedTelemetry((current) => {
