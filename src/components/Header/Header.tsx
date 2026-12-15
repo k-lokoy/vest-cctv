@@ -64,6 +64,22 @@ export const Header = function() {
         <span className="date">{dateFormatter.format(now)}</span>
         <button
           type="button"
+          className={`iconButton ${store.autoSwitch && store.mode === 'single' ? 'iconButton--active' : ''}`}
+          role="switch"
+          aria-checked={store.autoSwitch && store.mode === 'single'}
+          aria-label="Automatic feed switching (single view only)"
+          title={store.mode === 'multi'
+            ? 'Automatic feed switching is only available in single view'
+            : store.autoSwitch
+              ? 'Stop automatic feed switching'
+              : 'Switch feeds every 30 seconds'}
+          disabled={store.mode === 'multi'}
+          onClick={() => store.setAutoSwitch(!store.autoSwitch)}
+        >
+          <Icon icon="clock" />
+        </button>
+        <button
+          type="button"
           className="iconButton"
           role="switch"
           aria-checked={theme === 'light'}
@@ -92,6 +108,10 @@ export const Header = function() {
             Bruk Ctrl + ↓ for å gå til neste kamera og Ctrl + ↑ for å gå til forrige.
             Listen starter på nytt fra begynnelsen eller slutten når du passerer kanten.
             Snarveiene følger aktive søkeresultater og fungerer ikke mens du skriver i et tekstfelt.
+          </p>
+          <p>
+            Slå på automatisk kamerabytte med knappen i toppfeltet for å bytte til neste kamera
+            hvert 30. sekund i enkeltvisning. Etter siste kamera starter listen på nytt.
           </p>
         </Modal>
       </div>

@@ -19,8 +19,14 @@ const getInitialActiveFeeds = (): Feed[] => {
 
 export const StoreProvider = function({children}: {children: ReactNode}) {
   const [activeFeeds, setActiveFeeds] = useState<Feed[]>(getInitialActiveFeeds)
-  const [mode, setMode] = useState<Mode>(() => activeFeeds.length > 1 ? 'multi' : 'single');
+  const [mode, setCurrentMode] = useState<Mode>(() => activeFeeds.length > 1 ? 'multi' : 'single');
+  const [autoSwitch, setAutoSwitch] = useState(false);
   const [feedTelemetry, setFeedTelemetry] = useState<Record<string, FeedTelemetry>>({});
+
+  const setMode = useCallback((nextMode: Mode) => {
+    setCurrentMode(nextMode);
+    if (nextMode === 'multi') setAutoSwitch(false);
+  }, []);
 
   useEffect(() => {
     localStorage.setItem(
@@ -28,6 +34,21 @@ export const StoreProvider = function({children}: {children: ReactNode}) {
       activeFeeds.map((feed) => feed.id).join("|"),
     );
   }, [activeFeeds]);
+
+  useEffect(() => {
+    if (mode !== 'single' || !autoSwitch) return;
+
+    const intervalId = window.setInterval(() => {
+      setActiveFeeds((currentFeeds) => {
+        const currentIndex = feeds.findIndex((feed) => feed.id === currentFeeds[0]?.id);
+        const startIndex = currentIndex < 0 ? 0 : currentIndex;
+        const nextIndex = (startIndex + 1) % feeds.length;
+        return [feeds[nextIndex]];
+      });
+    }, 30_000);
+
+    return () => window.clearInterval(intervalId);
+  }, [autoSwitch, mode]);
 
   const updateFeedTelemetry = useCallback((feedId: string, telemetry: Partial<FeedTelemetry>) => {
     setFeedTelemetry((current) => {
@@ -55,6 +76,8 @@ export const StoreProvider = function({children}: {children: ReactNode}) {
     setMode,
     activeFeeds,
     setActiveFeeds,
+    autoSwitch,
+    setAutoSwitch,
     feedTelemetry,
     updateFeedTelemetry,
   }}>{children}</StoreContext.Provider>

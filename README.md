@@ -9,6 +9,7 @@ Vest CCTV is a web-based traffic camera viewer for the Bergen area. It collects 
 - See which source provides each stream
 - View stream status, resolution, and estimated bitrate
 - Open the source's original traffic-camera page
+- Automatically switch to the next feed every 30 seconds, wrapping to the start of the list
 - Responsive single-camera layout
 
 The camera list currently includes locations along E16, E39, rv.555, and around Askøy, Sotra, Haukeland, Danmarksplass, and other Bergen-area routes.
@@ -16,6 +17,8 @@ The camera list currently includes locations along E16, E39, rv.555, and around 
 ## Keyboard shortcuts
 
 Use **Ctrl + ↓** to move to the next feed and **Ctrl + ↑** to move to the previous feed. In single view, each shortcut selects one feed. In multi-view, it replaces the current feeds with the next or previous group of the same size (for example, feeds 0–3 advance to feeds 4–7). Navigation wraps around the currently visible feed list, including any search results. The shortcuts are inactive while typing in a text field.
+
+Use the auto-switch button in the header to automatically advance every 30 seconds in single view. It wraps to the first feed after the last.
 
 ## Sources
 

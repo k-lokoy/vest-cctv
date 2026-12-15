@@ -16,6 +16,8 @@ export type StoreState = {
   setMode: (mode: Mode) => void;
   activeFeeds: Feed[];
   setActiveFeeds: (feeds: Feed[]) => void;
+  autoSwitch: boolean;
+  setAutoSwitch: (enabled: boolean) => void;
   feedTelemetry: Record<string, FeedTelemetry>;
   updateFeedTelemetry: (feedId: string, telemetry: Partial<FeedTelemetry>) => void;
 }
