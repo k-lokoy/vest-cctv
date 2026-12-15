@@ -42,6 +42,23 @@
 
   /* Borders */
   --border-radius: 8px;
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --palette-neutral-950: #f5f7fb;
+  --palette-neutral-900: #ffffff;
+  --palette-neutral-850: #f8fafc;
+  --palette-neutral-800: #f1f5f9;
+  --palette-neutral-750: #e8eef5;
+  --palette-neutral-700: #d9e1eb;
+  --palette-neutral-600: #c4cfdd;
+  --palette-neutral-500: #64748b;
+  --palette-neutral-400: #334155;
+  --palette-neutral-300: #1e293b;
+  --palette-neutral-100: #0f172a;
 }
 
 * {
@@ -52,8 +69,7 @@
 }
 
 html, body, #root {
-  width: 100vw;
-  height: 100vh;
+  width: 100%;
   min-height: 100vh;
 }
 
@@ -128,4 +144,40 @@ h3 {
   font-weight: var(--font-weight-medium);
   margin-top: 0.5em;
   margin-bottom: 0.75em;
+}
+
+button {
+  border: 1px solid var(--palette-neutral-700);
+  border-radius: var(--border-radius);
+  color: var(--palette-neutral-300);
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  transition: background-color 0.2s ease;
+}
+
+button:hover {
+  background: var(--palette-neutral-700);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--palette-blue-400);
+  outline-offset: 2px;
+}
+
+.iconButton {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+}
+
+.iconButton svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
 }

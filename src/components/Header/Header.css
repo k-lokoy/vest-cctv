@@ -4,6 +4,7 @@
   align-items: center;
   grid-template-columns: auto 1fr;
   gap: 0.5rem 1rem;
+  padding-bottom: 0.5rem;;
   border-bottom: 1px solid var(--palette-neutral-700);
   grid-template-areas:
     "logo title"
@@ -16,8 +17,9 @@
     gap: 1rem;
     grid-template-columns: auto auto 1fr auto;
     grid-template-areas:
-    "logo title . actions"
-  ;
+      "logo title . actions"
+    ;
+    padding: 0;
   }
 }
 
@@ -40,5 +42,9 @@
 
 .date {
   font-size: 0.8rem;
-  line-height: 2;
+  line-height: 2rem;
+  border: 1px solid var(--palette-neutral-700);
+  height: 2rem;
+  padding-inline: 0.75em;
+  border-radius: var(--border-radius);
 }
