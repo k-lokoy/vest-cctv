@@ -10,9 +10,9 @@ export const FeedIndicator = function({ className, feedId }: Props) {
   const { feedTelemetry } = useStore();
   const status = feedTelemetry[feedId]?.status ?? 'loading';
   const label = {
-    loading: 'Loading',
-    live:    'Live',
-    offline: 'Offline',
+    loading: 'Laster',
+    live:    'Direkte',
+    offline: 'Frakoblet',
   }[status];
 
   return (
