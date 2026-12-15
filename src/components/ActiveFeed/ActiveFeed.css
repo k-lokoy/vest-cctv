@@ -38,3 +38,17 @@
 .active-feed__stats span:nth-child(odd) {
   font-weight: var(--font-weight-medium);
 }
+
+.feed-details__source {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  justify-self: start;
+}
+
+.feed-details__external-icon {
+  width: 0.9rem;
+  height: 0.9rem;
+  flex: none;
+  fill: currentColor;
+}

@@ -19,7 +19,13 @@ export const ActiveFeed = function() {
     </div>
 
     <div className="active-feed__stats">
-      <span>Kilde</span><a href={feed.source.url}>{feed.source.name}</a>
+      <span>Kilde</span>
+      <a className="feed-details__source" href={feed.source.url} target="_blank" rel="noopener noreferrer">
+        {feed.source.name}
+        <svg className="feed-details__external-icon" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M10 2h4v4h-1.5V4.56L7.28 9.78l-1.06-1.06 5.22-5.22H10V2ZM4.5 3.5h3v1.25h-3v7.75h7.75v-3H13.5v3.75a.5.5 0 0 1-.5.5H3.5a.5.5 0 0 1-.5-.5V4a.5.5 0 0 1 .5-.5h1Z" />
+        </svg>
+      </a>
       <span>Kvalitet</span><span>{telemetry?.resolution} • {telemetry?.bitrate}</span>
     </div>
 
