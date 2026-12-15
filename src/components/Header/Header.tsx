@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useStore } from "../../store/useStore";
 import { Modal } from "../Modal/Modal";
+import { Icon } from "../Icon/Icon";
 import './Header.css'
 
 export const Header = function() {
@@ -70,27 +71,13 @@ export const Header = function() {
           title={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}
           onClick={toggleTheme}
         >
-          <svg aria-hidden="true" viewBox="0 0 24 24">
-            {theme === 'light' ? (
-              <>
-                <circle cx="12" cy="12" r="4" />
-                <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
-              </>
-            ) : (
-              <path d="M20.2 15.4A8.5 8.5 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z" />
-            )}
-          </svg>
+          <Icon icon={theme === 'light' ? 'sun' : 'moon'} />
         </button>
         <Modal
           title="Om Vest CCTV"
           triggerLabel="Om Vest CCTV"
           triggerClassName="iconButton"
-          trigger={
-            <svg aria-hidden="true" viewBox="0 0 24 24">
-              <circle cx="12" cy="12" r="9" />
-              <path d="M12 11v5m0-8h.01" />
-            </svg>
-          }
+          trigger={<Icon icon="info" />}
         >
           <p>
             Vest CCTV samler direktesendte bilder fra trafikkameraer i
