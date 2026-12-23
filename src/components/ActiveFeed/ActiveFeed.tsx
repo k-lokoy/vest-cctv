@@ -7,6 +7,21 @@ export const ActiveFeed = function() {
   const store = useStore();
   const feed = store.activeFeeds.at(0);
 
+  if (store.mode === 'multi') {
+    return (
+      <div className="active-feed">
+        <h3>Multikameravisning</h3>
+        <div className="active-feed__multi">
+          <span>
+            {store.activeFeeds.length === 0
+              ? 'Velg kameraer fra listen'
+              : `${store.activeFeeds.length} kamera${store.activeFeeds.length === 1 ? '' : 'er'} valgt`}
+          </span>
+        </div>
+      </div>
+    );
+  }
+
   if (!feed) return null
   const telemetry = store.feedTelemetry[feed.id];
 

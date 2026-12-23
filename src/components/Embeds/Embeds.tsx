@@ -8,14 +8,15 @@ import type { HlsJsAdapter } from "@videojs/hlsjs-video";
 
 export const Embeds = function() {
   const store = useStore();
-  const gridSize = Math.max(1, Math.ceil(Math.sqrt(store.activeFeeds.length)));
+  const rows = Math.max(1, Math.ceil(Math.sqrt(store.activeFeeds.length)));
+  const columns = Math.max(1, Math.ceil(store.activeFeeds.length / rows));
 
   const children = store.mode === 'multi' ? <MultiEmbeds /> : <Embed feed={store.activeFeeds.at(0)}/>;
 
   return (
     <div
       className={`embeds embeds--${store.mode}`}
-      style={{ "--columns": gridSize, "--rows": gridSize } as CSSProperties}
+      style={{ "--columns": columns, "--rows": rows } as CSSProperties}
     >
       {children}
     </div>

@@ -4,6 +4,7 @@ import type { Feed } from "../components/Feeds/types";
 import { feeds } from "../components/Feeds/feeds";
 
 const ACTIVE_FEEDS_STORAGE_KEY = "activeFeedIds";
+const VIEW_MODE_STORAGE_KEY = "viewMode";
 
 const getInitialActiveFeeds = (): Feed[] => {
   const savedFeedIds = localStorage.getItem(ACTIVE_FEEDS_STORAGE_KEY);
@@ -17,16 +18,27 @@ const getInitialActiveFeeds = (): Feed[] => {
   return savedFeeds.length > 0 ? savedFeeds : [feeds[0]];
 };
 
+const getInitialMode = (activeFeeds: Feed[]): Mode => {
+  const savedMode = localStorage.getItem(VIEW_MODE_STORAGE_KEY);
+  if (savedMode === 'single' || savedMode === 'multi') return savedMode;
+
+  return activeFeeds.length > 1 ? 'multi' : 'single';
+};
+
 export const StoreProvider = function({children}: {children: ReactNode}) {
   const [activeFeeds, setActiveFeeds] = useState<Feed[]>(getInitialActiveFeeds)
-  const [mode, setCurrentMode] = useState<Mode>(() => activeFeeds.length > 1 ? 'multi' : 'single');
+  const [mode, setCurrentMode] = useState<Mode>(() => getInitialMode(activeFeeds));
   const [autoSwitch, setAutoSwitch] = useState(false);
   const [feedTelemetry, setFeedTelemetry] = useState<Record<string, FeedTelemetry>>({});
 
   const setMode = useCallback((nextMode: Mode) => {
     setCurrentMode(nextMode);
-    if (nextMode === 'multi') setAutoSwitch(false);
-  }, []);
+    if (nextMode === 'multi') {
+      setAutoSwitch(false);
+    } else {
+      setActiveFeeds((currentFeeds) => [currentFeeds[0] ?? feeds[0]]);
+    }
+  }, [setActiveFeeds]);
 
   useEffect(() => {
     localStorage.setItem(
@@ -34,6 +46,10 @@ export const StoreProvider = function({children}: {children: ReactNode}) {
       activeFeeds.map((feed) => feed.id).join("|"),
     );
   }, [activeFeeds]);
+
+  useEffect(() => {
+    localStorage.setItem(VIEW_MODE_STORAGE_KEY, mode);
+  }, [mode]);
 
   useEffect(() => {
     if (mode !== 'single' || !autoSwitch) return;

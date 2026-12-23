@@ -16,6 +16,12 @@
   overflow: hidden;
 }
 
+.embeds--multi {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--rows), minmax(0, 1fr));
+}
+
 .embed-video {
   width: 100%;
   height: 100%;

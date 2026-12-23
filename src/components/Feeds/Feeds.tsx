@@ -3,12 +3,20 @@ import { useStore } from "../../store/useStore";
 import { feeds } from "./feeds"
 import './Feeds.css'
 import { FeedIndicator } from "../FeedIndicator/FeedIndicator";
+import type { Feed } from "./types";
 
 export const Feeds = function() {
   const store = useStore();
   const { activeFeeds, mode, setActiveFeeds } = store;
   const [search, setSearch] = useState("");
   const activeFeedIds = useMemo(() => activeFeeds.map((feed) => feed.id), [activeFeeds]);
+  const toggleFeed = (feed: Feed) => {
+    const nextFeeds = activeFeeds.some((activeFeed) => activeFeed.id === feed.id)
+      ? activeFeeds.filter((activeFeed) => activeFeed.id !== feed.id)
+      : [...activeFeeds, feed];
+
+    setActiveFeeds(nextFeeds);
+  };
   const filteredFeeds = useMemo(() => {
     const query = search.trim().toLocaleLowerCase();
 
@@ -71,7 +79,21 @@ export const Feeds = function() {
       {filteredFeeds.map((feed) => {
         const isActive = activeFeedIds.includes(feed.id);
 
-        return (<li key={feed.id} className={`feed-item ${isActive ? 'feed-item--active' : ''}`} onClick={() => store.setActiveFeeds([feed])}>
+        return (<li
+          key={feed.id}
+          className={`feed-item ${isActive ? 'feed-item--active' : ''} ${mode === 'multi' ? 'feed-item--multi' : ''}`}
+          onClick={() => mode === 'multi' ? toggleFeed(feed) : setActiveFeeds([feed])}
+        >
+          {mode === 'multi' ? (
+            <input
+              className="feed-item__checkbox"
+              type="checkbox"
+              checked={isActive}
+              aria-label={`Vis ${feed.title} i flerkameravisning`}
+              onClick={(event) => event.stopPropagation()}
+              onChange={() => toggleFeed(feed)}
+            />
+          ) : null}
           <img className="feed-item__thumb" src={`/thumbs/${feed.id}.jpg`} alt={feed.title}/>
           <span className="feed-item__title">{feed.title}</span>
           <span className="feed-item__source">{isActive ? <FeedIndicator feedId={feed.id} /> : null}{feed.source.name}</span>

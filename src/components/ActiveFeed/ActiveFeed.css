@@ -9,6 +9,13 @@
   ;
 }
 
+.active-feed__multi {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+}
+
 .feed-details__thumb {
   grid-area: thumb;
   border-radius: var(--border-radius);

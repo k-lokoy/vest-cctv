@@ -64,7 +64,15 @@ export const Header = function() {
         <span className="date">{dateFormatter.format(now)}</span>
         <button
           type="button"
-          className={`iconButton ${store.autoSwitch && store.mode === 'single' ? 'iconButton--active' : ''}`}
+          className={`multi-view-button ${store.mode === 'multi' ? 'multi-view-button--active' : ''}`}
+          aria-pressed={store.mode === 'multi'}
+          onClick={() => store.setMode(store.mode === 'multi' ? 'single' : 'multi')}
+        >
+          Multikamera
+        </button>
+        <button
+          type="button"
+          className={`iconButton auto-switch-button ${store.autoSwitch && store.mode === 'single' ? 'iconButton--active' : ''}`}
           role="switch"
           aria-checked={store.autoSwitch && store.mode === 'single'}
           aria-label="Automatic feed switching (single view only)"
@@ -103,6 +111,10 @@ export const Header = function() {
           <p>
             Velg et kamera fra listen for å se det alene. Videostrømmene leveres av de respektive
             kildene.
+          </p>
+          <p>
+            Slå på Multikamera for å velge flere kameraer med avkrysningsboksene i listen og vise
+            dem samtidig.
           </p>
           <p>
             Bruk Ctrl + ↓ for å gå til neste kamera og Ctrl + ↑ for å gå til forrige.
