@@ -41,7 +41,8 @@
   --font-weight-bold: 700;
 
   /* Borders */
-  --border-radius: 8px;
+  --border-radius: 4px;
+  --border-radius-large: 8px;
   color-scheme: dark;
 }
 
@@ -59,6 +60,20 @@
   --palette-neutral-400: #334155;
   --palette-neutral-300: #1e293b;
   --palette-neutral-100: #0f172a;
+
+  --palette-blue-900: #dbeafe;
+  --palette-blue-800: #bfdbfe;
+  --palette-blue-700: #93c5fd;
+  --palette-blue-600: #60a5fa;
+  --palette-blue-500: #2563eb;
+  --palette-blue-400: #1d4ed8;
+
+  --palette-green-900: #dcfce7;
+  --palette-green-500: #16a34a;
+
+  --palette-yellow-500: #ca8a04;
+  --palette-red-500: #dc2626;
+  --palette-info-500: #2563eb;
 }
 
 * {
@@ -142,15 +157,15 @@ h2 {
 h3 {
   font-size: 1rem;
   font-weight: var(--font-weight-medium);
-  margin-top: 0.5em;
-  margin-bottom: 0.75em;
+  margin-top: 0.125em;
+  margin-bottom: 1em;
 }
 
 button {
-  border: 1px solid var(--palette-neutral-700);
+  border: none;
+  background-color: var(--palette-neutral-800);
   border-radius: var(--border-radius);
   color: var(--palette-neutral-300);
-  background: transparent;
   cursor: pointer;
   font: inherit;
   transition: background-color 0.2s ease;
@@ -173,13 +188,11 @@ button:focus-visible {
 }
 
 .iconButton--active {
-  color: var(--palette-blue-400);
-  background: var(--palette-blue-900);
-  border-color: var(--palette-blue-500);
+  background-color: var(--palette-blue-800);
 }
 
 .iconButton--active:hover {
-  background: var(--palette-blue-800);
+  background: var(--palette-blue-700);
 }
 
 .iconButton svg {

@@ -6,9 +6,14 @@
   height: auto;
 }
 
-.sidebar > *:not(:last-child) {
-  padding-bottom: 1rem;
-  border-bottom: 1px solid var(--palette-neutral-700);
+.sidebar > * {
+  border: 1px solid var(--palette-neutral-800);
+  border-radius: var(--border-radius-large);
+  padding: 0.5rem;
+}
+
+:root[data-theme="light"] .sidebar > * {
+  border-color: var(--palette-neutral-700);
 }
 
 @media (min-width: 768px) {
@@ -16,7 +21,5 @@
     height: 100%;
     display: grid;
     grid-template-rows: auto minmax(20rem, 100%) auto;
-    border-left: 1px solid var(--palette-neutral-700);
-    padding-left: 0.5rem;
   }
 }

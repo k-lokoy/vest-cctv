@@ -28,7 +28,7 @@
 .feeds-search__input {
   width: 100%;
   padding: 0.625rem 0.75rem;
-  border: 1px solid var(--palette-neutral-700);
+  border: none;
   border-radius: var(--border-radius);
   outline: none;
   background-color: var(--palette-neutral-800);
@@ -68,7 +68,6 @@
 
 .feed-item {
   background-color: var(--palette-neutral-800);
-  border: 1px solid var(--palette-neutral-700);
   border-radius: var(--border-radius);
   display: grid;
   grid-template-columns: 6rem 1fr;
@@ -93,7 +92,7 @@
 }
 
 :root[data-theme="light"] .feed-item--active {
-  background-color: var(--palette-blue-700);
+  background-color: var(--palette-blue-800);
 }
 
 .feed-item--active:hover {
@@ -122,12 +121,12 @@
 }
 
 :root[data-theme="light"] .feed-item--active:hover {
-  background-color: var(--palette-blue-600);
+  background-color: var(--palette-blue-700);
 }
 
 :root[data-theme="light"] .feed-item--active .feed-item__title,
 :root[data-theme="light"] .feed-item--active:hover .feed-item__title,
 :root[data-theme="light"] .feed-item--active .feed-item__source,
 :root[data-theme="light"] .feed-item--active:hover .feed-item__source {
-  color: var(--palette-neutral-800);
+  color: var(--palette-neutral-100);
 }
