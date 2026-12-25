@@ -4,9 +4,8 @@
   align-items: center;
   grid-template-columns: auto 1fr;
   gap: 0.5rem 1rem;
-  padding: 0.5rem;
-  border: 1px solid var(--palette-neutral-800);
-  border-radius: var(--border-radius-large);
+  padding: 1rem;
+  border-bottom: 1px solid var(--border-color);
   grid-template-areas:
     "logo title"
     "actions actions"
@@ -19,7 +18,7 @@
 
 @media (min-width: 768px) {
   .header {
-    gap: 1rem;
+    padding: 0.5rem;
     grid-template-columns: auto auto 1fr auto;
     grid-template-areas:
       "logo title . actions"
@@ -45,14 +44,7 @@
   gap: 0.5rem;
 }
 
-.date {
-  font-size: 0.8rem;
-  line-height: 2rem;
-  background-color: var(--palette-neutral-800);
-  height: 2rem;
-  padding-inline: 0.75em;
-  border-radius: var(--border-radius);
-}
+
 
 .multi-view-button {
   height: 2rem;

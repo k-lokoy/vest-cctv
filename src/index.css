@@ -43,6 +43,7 @@
   /* Borders */
   --border-radius: 4px;
   --border-radius-large: 8px;
+  --border-color: var(--palette-neutral-700);
   color-scheme: dark;
 }
 

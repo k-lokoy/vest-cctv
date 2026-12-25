@@ -3,8 +3,14 @@
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  padding: 1rem;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
   gap: 0.5rem;
+  padding: 0.5rem;
+  grid-area: main;
 }
 
 @media (min-width: 768px) {
@@ -12,10 +18,15 @@
     height: 100vh;
     overflow: hidden;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 20rem;
-    grid-template-rows: 3rem minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
     grid-template-areas:
-      "header header"
-      "embeds sidebar";
-    }
+      "header"
+      "main"
+      "footer"
+    ;
+  }
+
+  main {
+    flex-direction: row;
+  }
 }

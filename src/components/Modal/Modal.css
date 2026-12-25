@@ -12,7 +12,7 @@
   position: relative;
   width: min(100%, 32rem);
   padding: 2rem;
-  border: 1px solid var(--palette-neutral-700);
+  border: 1px solid var(--border-color);
   border-radius: var(--border-radius-large);
   background: var(--palette-neutral-900);
   box-shadow: 0 1rem 3rem rgb(0 0 0 / 35%);

@@ -6,7 +6,6 @@ import './Header.css'
 
 export const Header = function() {
   const store = useStore();
-  const [now, setNow] = useState(() => new Date());
   const [theme, setTheme] = useState<'dark' | 'light'>(() =>
     document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'
   );
@@ -35,11 +34,6 @@ export const Header = function() {
     document.title = `${feed.title} | ${appName}`;
   }, [store.mode, store.activeFeeds]);
 
-  useEffect(() => {
-    const intervalId = window.setInterval(() => setNow(new Date()), 1000);
-    return () => window.clearInterval(intervalId);
-  }, []);
-
   const toggleTheme = () => {
     const nextTheme = theme === 'dark' ? 'light' : 'dark';
     document.documentElement.dataset.theme = nextTheme;
@@ -61,7 +55,6 @@ export const Header = function() {
       <h1 className="logo">Vest CCTV</h1>
       <h2 className="title">{title}</h2>
       <div className="header-actions">
-        <span className="date">{dateFormatter.format(now)}</span>
         <button
           type="button"
           className={`multi-view-button ${store.mode === 'multi' ? 'multi-view-button--active' : ''}`}
@@ -132,7 +125,3 @@ export const Header = function() {
 }
 
 
-const dateFormatter = new Intl.DateTimeFormat('nb-NO', {
-  dateStyle: 'short',
-  timeStyle: 'short',
-});
