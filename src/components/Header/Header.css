@@ -43,16 +43,33 @@
 
 
 .multi-view-button {
+  display: flex;
+  align-items: center;
+  gap: 0.125rem;
   height: 2rem;
-  padding-inline: 0.75rem;
+  padding: 0.125rem;
   white-space: nowrap;
+  border-radius: var(--border-radius);
 }
 
-.multi-view-button--active {
+.multi-view-option {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  height: 100%;
+  padding-inline: 0.65rem;
+  border-radius: var(--border-radius);
+  color: var(--palette-neutral-400);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.multi-view-option--active {
   background-color: var(--palette-blue-800);
+  color: var(--palette-neutral-100);
 }
 
-.multi-view-button--active:hover {
+.multi-view-button:hover .multi-view-option--active {
   background-color: var(--palette-blue-700);
 }
 

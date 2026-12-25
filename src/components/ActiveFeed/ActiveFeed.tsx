@@ -10,7 +10,7 @@ export const ActiveFeed = function() {
   if (store.mode === 'multi') {
     return (
       <div className="active-feed">
-        <h3>Multikameravisning</h3>
+        <h3>Flervisning</h3>
         <div className="active-feed__multi">
           <span>
             {store.activeFeeds.length === 0

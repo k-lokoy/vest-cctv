@@ -12,13 +12,13 @@ export const Header = function() {
       return store.activeFeeds[0].title;
     }
 
-    return `Multi View (${store.activeFeeds.length} feeds)`;
+    return `Flervisning (${store.activeFeeds.length} kameraer)`;
   }, [store.mode, store.activeFeeds]);
 
   useEffect(() => {
     const appName = 'Vest CCTV';
     if (store.mode === 'multi') {
-      document.title = `Multi view | ${appName}`;
+      document.title = `Flervisning | ${appName}`;
       return
     }
 
@@ -38,23 +38,31 @@ export const Header = function() {
       <div className="header-actions">
         <button
           type="button"
-          className={`multi-view-button ${store.mode === 'multi' ? 'multi-view-button--active' : ''}`}
+          className={`multi-view-button multi-view-button--${store.mode}`}
+          aria-label={store.mode === 'multi' ? 'Bytt til enkeltvisning' : 'Bytt til flervisning'}
           aria-pressed={store.mode === 'multi'}
           onClick={() => store.setMode(store.mode === 'multi' ? 'single' : 'multi')}
         >
-          Multikamera
+          <span className={`multi-view-option ${store.mode === 'single' ? 'multi-view-option--active' : ''}`} aria-hidden="true">
+            <Icon icon="desktop_windows" />
+            <span>Enkel</span>
+          </span>
+          <span className={`multi-view-option ${store.mode === 'multi' ? 'multi-view-option--active' : ''}`} aria-hidden="true">
+            <Icon icon="grid_view" />
+            <span>Flere</span>
+          </span>
         </button>
         <button
           type="button"
           className={`iconButton auto-switch-button ${store.autoSwitch && store.mode === 'single' ? 'iconButton--active' : ''}`}
           role="switch"
           aria-checked={store.autoSwitch && store.mode === 'single'}
-          aria-label="Automatic feed switching (single view only)"
+          aria-label="Automatisk kamerabytte (kun enkeltvisning)"
           title={store.mode === 'multi'
-            ? 'Automatic feed switching is only available in single view'
+            ? 'Automatisk kamerabytte er kun tilgjengelig i enkeltvisning'
             : store.autoSwitch
-              ? 'Stop automatic feed switching'
-              : 'Switch feeds every 30 seconds'}
+              ? 'Stopp automatisk kamerabytte'
+              : 'Bytt kamera hvert 30. sekund'}
           disabled={store.mode === 'multi'}
           onClick={() => store.setAutoSwitch(!store.autoSwitch)}
         >
@@ -76,7 +84,7 @@ export const Header = function() {
             kildene.
           </p>
           <p>
-            Slå på Multikamera for å velge flere kameraer med avkrysningsboksene i listen og vise
+            Slå på Flervisning for å velge flere kameraer med avkrysningsboksene i listen og vise
             dem samtidig.
           </p>
           <p>
@@ -93,4 +101,3 @@ export const Header = function() {
     </header>
   );
 }
-
