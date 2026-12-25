@@ -36,10 +36,12 @@ export const ActiveFeed = function() {
 
     <div className="active-feed__stats">
       <span>Kilde</span>
-      <a className="feed-details__source" href={feed.source.url} target="_blank" rel="noopener noreferrer">
-        {feed.source.name}
-        <Icon icon="external-link" className="feed-details__external-icon" />
-      </a>
+      <span className="feed-details__source">
+        <a href={feed.source.url} target="_blank" rel="noopener noreferrer">
+          {feed.source.name}
+        </a>
+        <Icon icon="open_in_new" className="feed-details__external-icon" />
+      </span>
       <span>Kvalitet</span><span>{telemetry?.resolution} • {telemetry?.bitrate}</span>
     </div>
 

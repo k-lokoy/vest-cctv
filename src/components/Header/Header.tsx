@@ -58,7 +58,7 @@ export const Header = function() {
           disabled={store.mode === 'multi'}
           onClick={() => store.setAutoSwitch(!store.autoSwitch)}
         >
-          <Icon icon="clock" />
+          <Icon icon="autorenew"/>
         </button>
         <Modal
           title="Om Vest CCTV"

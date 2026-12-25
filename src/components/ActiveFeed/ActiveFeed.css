@@ -41,7 +41,7 @@
   color: var(--palette-neutral-400);
 }
 
-.active-feed__stats span:nth-child(odd) {
+.active-feed__stats > span:nth-child(odd) {
   font-weight: var(--font-weight-medium);
   color: var(--palette-neutral-100);
 }
@@ -54,8 +54,7 @@
 }
 
 .feed-details__external-icon {
-  width: 0.9rem;
-  height: 0.9rem;
-  flex: none;
-  fill: currentColor;
+  font-size: 0.8rem;
+  color: var(--palette-neutral-400);
 }
+
