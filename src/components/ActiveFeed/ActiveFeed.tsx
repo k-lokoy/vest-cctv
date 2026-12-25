@@ -35,14 +35,40 @@ export const ActiveFeed = function() {
     </div>
 
     <div className="active-feed__stats">
-      <span>Kilde</span>
-      <span className="feed-details__source">
-        <a href={feed.source.url} target="_blank" rel="noopener noreferrer">
-          {feed.source.name}
-        </a>
-        <Icon icon="open_in_new" className="feed-details__external-icon" />
-      </span>
-      <span>Kvalitet</span><span>{telemetry?.resolution} • {telemetry?.bitrate}</span>
+      <div className="active-feed-stat">
+        <Icon icon="location_on"/>
+        <span>Kommune</span>
+        <span>{feed.municipality}</span>
+      </div>
+
+      <div className="active-feed-stat">
+        <Icon icon="videocam"/>
+        <span>Type</span>
+        <span>{feed.type}</span>
+      </div>
+
+      <div className="active-feed-stat">
+        <Icon icon="attribution"/>
+        <span>Kilde</span>
+        <span className="feed-details__source">
+          <a href={feed.source.url} target="_blank" rel="noopener noreferrer">
+            {feed.source.name}
+          </a>
+          <Icon icon="open_in_new" className="feed-details__external-icon" />
+        </span>
+      </div>
+
+      <div className="active-feed-stat">
+        <Icon icon="desktop_windows"/>
+        <span>Oppløsning</span>
+        <span>{telemetry?.resolution}</span>
+      </div>
+
+      <div className="active-feed-stat">
+        <Icon icon="monitoring"/>
+        <span>Bitrate</span>
+        <span>{telemetry?.bitrate}</span>
+      </div>
     </div>
 
   </div>);

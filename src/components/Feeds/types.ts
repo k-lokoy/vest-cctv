@@ -8,5 +8,7 @@ export type Feed = {
   id: string;
   title: string;
   src: string;
+  municipality: string;
+  type: string,
   source: FeedSource;
 }
