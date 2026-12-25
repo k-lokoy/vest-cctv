@@ -3,33 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#111827" />
+    <meta name="theme-color" content="#0b1220" />
     <meta name="application-name" content="Vest CCTV" />
     <meta name="description" content="Se direktesendte trafikkameraer i Bergen og omegnen. Velg enkelt mellom kameraer langs E16, E39, rv.555 og i områdene rundt Askøy, Sotra og Haukeland." />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://vest-cctv.lokoydesign.com/" />
-    <script>
-      (() => {
-        const themeStorageKey = "vest-cctv-theme";
-        const prefersLight = window.matchMedia("(prefers-color-scheme: light)").matches;
-
-        try {
-          const storedTheme = window.localStorage.getItem(themeStorageKey);
-          const theme = storedTheme === "light" || storedTheme === "dark"
-            ? storedTheme
-            : prefersLight ? "light" : "dark";
-          document.documentElement.dataset.theme = theme;
-          document.querySelector('meta[name="theme-color"]')?.setAttribute(
-            "content",
-            theme === "light" ? "#f5f7fb" : "#0b1220",
-          );
-        } catch (error) {
-          console.error("Could not read the saved theme preference.", error);
-          document.documentElement.dataset.theme = prefersLight ? "light" : "dark";
-        }
-      })();
-    </script>
-
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="nb_NO" />
     <meta property="og:site_name" content="Vest CCTV" />

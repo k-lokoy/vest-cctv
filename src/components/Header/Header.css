@@ -12,10 +12,6 @@
   ;
 }
 
-:root[data-theme="light"] .header {
-  border-color: var(--palette-neutral-700);
-}
-
 @media (min-width: 768px) {
   .header {
     padding: 0.5rem;

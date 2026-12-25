@@ -13,10 +13,6 @@
   padding-bottom: 0.5rem;
 }
 
-:root[data-theme="light"] .sidebar > * {
-  border-color: var(--palette-neutral-700);
-}
-
 @media (min-width: 768px) {
   .sidebar {
     height: 100%;

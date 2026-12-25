@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo } from "react";
 import { useStore } from "../../store/useStore";
 import { Modal } from "../Modal/Modal";
 import { Icon } from "../Icon/Icon";
@@ -6,9 +6,6 @@ import './Header.css'
 
 export const Header = function() {
   const store = useStore();
-  const [theme, setTheme] = useState<'dark' | 'light'>(() =>
-    document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'
-  );
 
   const title = useMemo(() => {
     if (store.mode === 'single') {
@@ -33,22 +30,6 @@ export const Header = function() {
 
     document.title = `${feed.title} | ${appName}`;
   }, [store.mode, store.activeFeeds]);
-
-  const toggleTheme = () => {
-    const nextTheme = theme === 'dark' ? 'light' : 'dark';
-    document.documentElement.dataset.theme = nextTheme;
-    document.querySelector('meta[name="theme-color"]')?.setAttribute(
-      'content',
-      nextTheme === 'light' ? '#f5f7fb' : '#0b1220',
-    );
-    setTheme(nextTheme);
-
-    try {
-      window.localStorage.setItem('vest-cctv-theme', nextTheme);
-    } catch (error) {
-      console.error('Could not save the theme preference.', error);
-    }
-  };
 
   return (
     <header className="header">
@@ -78,17 +59,6 @@ export const Header = function() {
           onClick={() => store.setAutoSwitch(!store.autoSwitch)}
         >
           <Icon icon="clock" />
-        </button>
-        <button
-          type="button"
-          className="iconButton"
-          role="switch"
-          aria-checked={theme === 'light'}
-          aria-label="Light theme"
-          title={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}
-          onClick={toggleTheme}
-        >
-          <Icon icon={theme === 'light' ? 'sun' : 'moon'} />
         </button>
         <Modal
           title="Om Vest CCTV"
@@ -123,5 +93,4 @@ export const Header = function() {
     </header>
   );
 }
-
 

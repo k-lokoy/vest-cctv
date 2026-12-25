@@ -138,10 +138,6 @@
   background-color: var(--palette-blue-900);
 }
 
-:root[data-theme="light"] .feed-item--active {
-  background-color: var(--palette-blue-800);
-}
-
 .feed-item--active:hover {
   background-color: var(--palette-blue-700);
 }
@@ -165,15 +161,4 @@
   color: var(--palette-neutral-400);
   line-height: 1;
   align-self: start;
-}
-
-:root[data-theme="light"] .feed-item--active:hover {
-  background-color: var(--palette-blue-700);
-}
-
-:root[data-theme="light"] .feed-item--active .feed-item__title,
-:root[data-theme="light"] .feed-item--active:hover .feed-item__title,
-:root[data-theme="light"] .feed-item--active .feed-item__source,
-:root[data-theme="light"] .feed-item--active:hover .feed-item__source {
-  color: var(--palette-neutral-100);
 }
