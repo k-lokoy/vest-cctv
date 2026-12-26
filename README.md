@@ -1,24 +1,26 @@
 # Vest CCTV
 
-Vest CCTV is a web-based traffic camera viewer for the Bergen area. It collects live HLS video streams from several local and public sources and presents them in a simple, responsive interface.
+Vest CCTV is a web-based traffic camera viewer for Vestlandet. It collects live HLS video streams from several local and public sources and presents them in a responsive interface.
 
 ## Features
 
-- Watch live traffic camera feeds from the Bergen area
-- Choose a camera from a thumbnail-based sidebar
-- See which source provides each stream
-- View stream status, resolution, and estimated bitrate
+- Watch live traffic camera feeds from Vestlandet
+- Search cameras by name or source
+- Group the camera list by municipality, source, or type
+- Switch between single-camera and responsive multi-camera views
+- Choose multiple cameras with checkboxes in multi-view
+- See stream status, resolution, and estimated bitrate
 - Open the source's original traffic-camera page
-- Automatically switch to the next feed every 30 seconds, wrapping to the start of the list
-- Responsive single-camera layout
+- Automatically switch to the next feed every 30 seconds in single view
+- Save selected cameras and the view mode in the browser
 
-The camera list currently includes locations along E16, E39, rv.555, and around Askøy, Sotra, Haukeland, Danmarksplass, and other Bergen-area routes.
+The camera list includes locations along E16, E39, rv.555, and around Askøy, Sotra, Haukeland, Danmarksplass, and other Vestlandet routes.
 
 ## Keyboard shortcuts
 
-Use **Ctrl + ↓** to move to the next feed and **Ctrl + ↑** to move to the previous feed. In single view, each shortcut selects one feed. In multi-view, it replaces the current feeds with the next or previous group of the same size (for example, feeds 0–3 advance to feeds 4–7). Navigation wraps around the currently visible feed list, including any search results. The shortcuts are inactive while typing in a text field.
+Use **Ctrl + ↓** to move to the next feed and **Ctrl + ↑** to move to the previous feed. Navigation wraps around the currently visible feed list, including search results. In multi-view, the shortcuts replace the selection with the next or previous group of the same size. The shortcuts are inactive while typing in a text field.
 
-Use the auto-switch button in the header to automatically advance every 30 seconds in single view. It wraps to the first feed after the last.
+Use the auto-switch button in the header to automatically advance every 30 seconds in single view. It wraps to the first feed after the last and is disabled in multi-view.
 
 ## Sources
 

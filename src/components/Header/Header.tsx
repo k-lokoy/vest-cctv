@@ -75,26 +75,21 @@ export const Header = function() {
           trigger={<Icon icon="info" />}
         >
           <p>
-            Vest CCTV samler direktesendte bilder fra trafikkameraer i
-            Bergensområdet, slik at du enkelt kan se trafikkforholdene flere
-            steder.
+            Vest CCTV viser direktesendte trafikkkameraer fra Vestlandet.
+            Strømmene leveres av eksterne kilder.
           </p>
+
+          <h3>Kameraer</h3>
           <p>
-            Velg et kamera fra listen for å se det alene. Videostrømmene leveres av de respektive
-            kildene.
+            Søk etter kamera eller kilde, og grupper listen etter kommune, kilde eller type.
+            Velg et kamera for enkeltvisning, eller bruk flervisning for å vise flere samtidig.
           </p>
+
+          <h3>Funksjoner</h3>
           <p>
-            Slå på Flervisning for å velge flere kameraer med avkrysningsboksene i listen og vise
-            dem samtidig.
-          </p>
-          <p>
-            Bruk Ctrl + ↓ for å gå til neste kamera og Ctrl + ↑ for å gå til forrige.
-            Listen starter på nytt fra begynnelsen eller slutten når du passerer kanten.
-            Snarveiene følger aktive søkeresultater og fungerer ikke mens du skriver i et tekstfelt.
-          </p>
-          <p>
-            Slå på automatisk kamerabytte med knappen i toppfeltet for å bytte til neste kamera
-            hvert 30. sekund i enkeltvisning. Etter siste kamera starter listen på nytt.
+            Se status, oppløsning og bitrate i detaljvisningen. Bruk automatisk kamerabytte
+            for å gå videre hvert 30. sekund, eller <strong>Ctrl + ↓</strong> / <strong>Ctrl + ↑</strong>
+            for å navigere i søkeresultatene.
           </p>
         </Modal>
       </div>
