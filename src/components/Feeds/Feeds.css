@@ -38,6 +38,18 @@
   transition: border-color 0.2s ease-in-out, background-color 0.2s ease-in-out;
 }
 
+@media (min-width: 768px) {
+  .feeds-search__input {
+    width: calc(100% - 1.25rem);
+  }
+}
+
+@media (min-width: 768px) and (hover: none) and (pointer: coarse) {
+  .feeds-search__input {
+    width: calc(100% - 0.25rem);;
+  }
+}
+
 .feeds-search__input::placeholder {
   color: var(--palette-neutral-500);
 }
