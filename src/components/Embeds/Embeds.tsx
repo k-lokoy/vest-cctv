@@ -5,13 +5,16 @@ import type { Feed } from "../Feeds/types";
 import './Embeds.css'
 import { useRef, type CSSProperties, type SyntheticEvent } from "react";
 import type { HlsJsAdapter } from "@videojs/hlsjs-video";
+import { Icon } from "../Icon/Icon";
 
 export const Embeds = function() {
   const store = useStore();
   const rows = Math.max(1, Math.ceil(Math.sqrt(store.activeFeeds.length)));
   const columns = Math.max(1, Math.ceil(store.activeFeeds.length / rows));
 
-  const children = store.mode === 'multi' ? <MultiEmbeds /> : <Embed feed={store.activeFeeds.at(0)}/>;
+  const children = store.activeFeeds.length === 0
+    ? <EmptyEmbed />
+    : store.mode === 'multi' ? <MultiEmbeds /> : <Embed feed={store.activeFeeds.at(0)}/>;
 
   return (
     <div
@@ -19,6 +22,18 @@ export const Embeds = function() {
       style={{ "--columns": columns, "--rows": rows } as CSSProperties}
     >
       {children}
+    </div>
+  );
+}
+
+const EmptyEmbed = function() {
+  return (
+    <div className="embed-video embed-empty">
+      <Icon icon="videocam_off" className="embed-empty__icon" />
+      <div className="embed-empty__message">
+        <h2>Ingen aktiv videostrøm</h2>
+        <p>Velg en videostrøm fra sidemenyen for å vise den her.</p>
+      </div>
     </div>
   );
 }
