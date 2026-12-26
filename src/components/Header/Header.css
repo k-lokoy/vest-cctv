@@ -47,7 +47,6 @@
   align-items: center;
   gap: 0.125rem;
   height: 2rem;
-  padding: 0.125rem;
   white-space: nowrap;
   border-radius: var(--border-radius);
 }
