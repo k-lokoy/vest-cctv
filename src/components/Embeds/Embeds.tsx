@@ -3,7 +3,7 @@ import { LiveVideoPlayer } from "@videojs/react/live-video"
 import { useStore } from "../../store/useStore";
 import type { Feed } from "../Feeds/types";
 import './Embeds.css'
-import { useRef, type CSSProperties, type SyntheticEvent } from "react";
+import { useEffect, useRef, type CSSProperties, type SyntheticEvent } from "react";
 import type { HlsJsAdapter } from "@videojs/hlsjs-video";
 import { Icon } from "../Icon/Icon";
 
@@ -41,6 +41,38 @@ const EmptyEmbed = function() {
 const Embed = function({feed}: { feed: Feed | undefined }) {
   const store = useStore();
   const mediaRef = useRef<HlsJsAdapter>(null);
+
+  useEffect(() => {
+    const handleVisibilityChange = () => {
+      if (document.visibilityState !== 'visible') return;
+
+      const media = mediaRef.current;
+      if (!media) return;
+
+      const liveSyncPosition = media.engine?.liveSyncPosition;
+      const seekable = media.seekable;
+      const seekableEnd = seekable?.length
+        ? seekable.end(seekable.length - 1)
+        : undefined;
+      const livePosition = liveSyncPosition !== null && liveSyncPosition !== undefined
+        && Number.isFinite(liveSyncPosition) && liveSyncPosition >= 0
+        ? liveSyncPosition
+        : seekableEnd;
+
+      if (livePosition !== undefined && Number.isFinite(livePosition)) {
+        media.currentTime = livePosition;
+      }
+
+      if (media.paused) {
+        void media.play().catch((error: unknown) => {
+          console.error('Failed to resume video playback after tab became visible.', error);
+        });
+      }
+    };
+
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    return () => document.removeEventListener('visibilitychange', handleVisibilityChange);
+  }, []);
 
   if (!feed) return null;
 
