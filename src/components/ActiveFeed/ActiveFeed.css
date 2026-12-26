@@ -1,6 +1,6 @@
 @media (min-width: 768px) {
   .active-feed--multi {
-    min-height: 18rem;
+    height: 18rem;
     padding-bottom: 1rem;
     overflow-y: auto;
   }

@@ -5,13 +5,13 @@ import './Feeds.css'
 import { FeedIndicator } from "../FeedIndicator/FeedIndicator";
 import type { Feed } from "./types";
 
-type FeedGrouping = "kilde" | "kommune" | "type";
+type FeedGrouping = "ingen" | "kilde" | "kommune" | "type";
 
 export const Feeds = function() {
   const store = useStore();
   const { activeFeeds, mode, setActiveFeeds } = store;
   const [search, setSearch] = useState("");
-  const [grouping, setGrouping] = useState<FeedGrouping>("kommune");
+  const [grouping, setGrouping] = useState<FeedGrouping>("ingen");
   const [collapsedGroups, setCollapsedGroups] = useState<Set<string>>(() => new Set());
 
   const activeFeedIds = useMemo(() => activeFeeds.map((feed) => feed.id), [activeFeeds]);
@@ -24,6 +24,8 @@ export const Feeds = function() {
   }, [search]);
 
   const groupedFeeds = useMemo(() => {
+    if (grouping === "ingen") return [];
+
     const groups = new Map<string, Feed[]>();
 
     filteredFeeds.forEach((feed) => {
@@ -41,6 +43,10 @@ export const Feeds = function() {
       .sort(([first], [second]) => first.localeCompare(second, "nb"))
       .map(([name, groupFeeds]) => ({ name, feeds: groupFeeds }));
   }, [filteredFeeds, grouping]);
+  const alphabetizedFeeds = useMemo(
+    () => [...filteredFeeds].sort((first, second) => first.title.localeCompare(second.title, "nb")),
+    [filteredFeeds]
+  );
 
   const toggleFeed = (feed: Feed) => {
     const nextFeeds = activeFeeds.some((activeFeed) => activeFeed.id === feed.id)
@@ -60,6 +66,32 @@ export const Feeds = function() {
       }
       return nextGroups;
     });
+  };
+
+  const renderFeed = (feed: Feed) => {
+    const isActive = activeFeedIds.includes(feed.id);
+
+    return (
+      <li
+        key={feed.id}
+        className={`feed-item ${isActive ? 'feed-item--active' : ''} ${mode === 'multi' ? 'feed-item--multi' : ''}`}
+        onClick={() => mode === 'multi' ? toggleFeed(feed) : setActiveFeeds([feed])}
+      >
+        {mode === 'multi' ? (
+          <input
+            className="feed-item__checkbox"
+            type="checkbox"
+            checked={isActive}
+            aria-label={`Vis ${feed.title} i flerkameravisning`}
+            onClick={(event) => event.stopPropagation()}
+            onChange={() => toggleFeed(feed)}
+          />
+        ) : null}
+        <img className="feed-item__thumb" src={`/thumbs/${feed.id}.jpg`} alt={feed.title}/>
+        <span className="feed-item__title">{feed.title}</span>
+        <span className="feed-item__source">{isActive ? <FeedIndicator feedId={feed.id} /> : null}{feed.municipality}</span>
+      </li>
+    );
   };
 
   useEffect(() => {
@@ -108,6 +140,7 @@ export const Feeds = function() {
             value={grouping}
             onChange={(event) => setGrouping(event.target.value as FeedGrouping)}
           >
+            <option value="ingen">Ingen</option>
             <option value="kilde">Kilde</option>
             <option value="kommune">Kommune</option>
             <option value="type">Type</option>
@@ -129,7 +162,9 @@ export const Feeds = function() {
 
     <ul className="feeds">
       {filteredFeeds.length === 0 ? <li className="feeds-empty">Ingen kamera funnet</li> : null}
-      {groupedFeeds.map(({ name, feeds: groupFeeds }, groupIndex) => {
+      {grouping === "ingen"
+        ? alphabetizedFeeds.map(renderFeed)
+        : groupedFeeds.map(({ name, feeds: groupFeeds }, groupIndex) => {
         const groupId = `${grouping}-${name}`;
         const headingId = `feed-group-heading-${groupIndex}`;
         const isExpanded = !collapsedGroups.has(groupId);
@@ -148,29 +183,7 @@ export const Feeds = function() {
               </button>
             </h4>
             <ul className="feeds feed-group__feeds" id={headingId} hidden={!isExpanded}>
-              {groupFeeds.map((feed) => {
-                const isActive = activeFeedIds.includes(feed.id);
-
-                return (<li
-                  key={feed.id}
-                  className={`feed-item ${isActive ? 'feed-item--active' : ''} ${mode === 'multi' ? 'feed-item--multi' : ''}`}
-                  onClick={() => mode === 'multi' ? toggleFeed(feed) : setActiveFeeds([feed])}
-                >
-                  {mode === 'multi' ? (
-                    <input
-                      className="feed-item__checkbox"
-                      type="checkbox"
-                      checked={isActive}
-                      aria-label={`Vis ${feed.title} i flerkameravisning`}
-                      onClick={(event) => event.stopPropagation()}
-                      onChange={() => toggleFeed(feed)}
-                    />
-                  ) : null}
-                  <img className="feed-item__thumb" src={`/thumbs/${feed.id}.jpg`} alt={feed.title}/>
-                  <span className="feed-item__title">{feed.title}</span>
-                  <span className="feed-item__source">{isActive ? <FeedIndicator feedId={feed.id} /> : null}{feed.source.name}</span>
-                </li>
-              )})}
+              {groupFeeds.map(renderFeed)}
             </ul>
           </li>
         );
