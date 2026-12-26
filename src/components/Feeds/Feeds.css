@@ -155,7 +155,8 @@
 
 @media (min-width: 768px) {
   .feeds {
-    overflow-y: auto;
+    overflow-y: scroll;
+    height: 100%;
     padding-right: 0.25rem;
   }
 

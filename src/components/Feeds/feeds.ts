@@ -168,8 +168,8 @@ export const feeds: Feed[] = [
   },
   {
     id: 'vaagbotn-e39',
-    title: 'Vågbotn',
-    longTitle: 'E39 Vågbotn',
+    title: 'Vågbotn (retning Bergen)',
+    longTitle: 'E39 Vågbotn (retning Bergen)',
     municipality: 'Bergen',
     type: 'Vei',
     src: 'https://kamera.vegvesen.no/public/1229013_1/hls_1_stream_1_orig.m3u8',
@@ -230,6 +230,166 @@ export const feeds: Feed[] = [
     municipality: 'Bergen',
     type: 'Vei',
     src: 'https://kamera.vegvesen.no/public/3000806_1/hls_1_stream_1_orig.m3u8',
+    source: feedSources.vegvesen
+  },
+  {
+    id: 'lagunen-1',
+    title: 'Lagunen (retning Flesland)',
+    longTitle: 'RV580 Lagunen (retning Flesland)',
+    municipality: 'Bergen',
+    type: 'Rundkjøring',
+    src: 'https://kamera.vegvesen.no/public/1229009_1/hls_1_stream_1_orig.m3u8',
+    source: feedSources.vegvesen
+  },
+  {
+    id: 'lagunen-2',
+    title: 'Lagunen (retning sentrum)',
+    longTitle: 'RV580 Lagunen (retning sentrum)',
+    municipality: 'Bergen',
+    type: 'Vei',
+    src: 'https://kamera.vegvesen.no/public/1229009_2/hls_1_stream_1_orig.m3u8',
+    source: feedSources.vegvesen
+  },
+  {
+    id: 'vaagbotn-2',
+    title: 'Vågbotn (retning Arna)',
+    longTitle: 'E39 Vågbotn (retning Arna)',
+    municipality: 'Bergen',
+    type: 'Vei',
+    src: 'https://kamera.vegvesen.no/public/1229013_2/hls_1_stream_1_orig.m3u8',
+    source: feedSources.vegvesen
+  },
+  {
+    id: 'askoybroen',
+    title: 'Askøybroen',
+    longTitle: 'Askøybroen (retning Askøy)',
+    municipality: 'Askøy',
+    type: 'Bro',
+    src: 'https://kamera.vegvesen.no/public/3001098_1/hls_1_stream_1_orig.m3u8',
+    source: feedSources.vegvesen,
+  },
+  {
+    id: 'holsbru',
+    title: 'Holsbru',
+    type: 'Vei',
+    municipality: 'Suldal',
+    src: 'https://kamera.vegvesen.no/public/3000662_1/hls_1_stream_1_orig.m3u8',
+    source: feedSources.vegvesen,
+  },
+  {
+    id: 'osteroybrua',
+    title: 'Osterøybrua',
+    longTitle: 'Osterøybrua (retning E16)',
+    type: 'Bro',
+    municipality: 'Bergen',
+    src: 'https://kamera.vegvesen.no/public/3001083_1/hls_1_stream_1_orig.m3u8',
+    source: feedSources.vegvesen
+  },
+  {
+    id: 'tylden',
+    title: 'Tylden',
+    type: 'Kryss',
+    municipality: 'Sogndal',
+    src: 'https://kamera.vegvesen.no/public/3000164_1/hls_1_stream_1_orig.m3u8',
+    source: feedSources.vegvesen
+  },
+  {
+    id: 'mannheller-fergekai',
+    title: 'Mannheller fergekai',
+    municipality: 'Sogndal',
+    type: 'Rundkjøring',
+    src: 'https://kamera.vegvesen.no/public/1429028_1/hls_1_stream_1_orig.m3u8',
+    source: feedSources.vegvesen
+  },
+  {
+    id: 'kaupanger',
+    title: 'Kaupanger (retning Sogndal)',
+    municipality: 'Sogndal',
+    type: 'Vei',
+    src: 'https://kamera.vegvesen.no/public/1429034_1/hls_1_stream_1_orig.m3u8',
+    source: feedSources.vegvesen
+  },
+  {
+    id: 'kaupanger-2',
+    title: 'Kaupanger (retning Mannheller)',
+    municipality: 'Sogndal',
+    type: 'Vei',
+    src: 'https://kamera.vegvesen.no/public/1429034_2/hls_1_stream_1_orig.m3u8',
+    source: feedSources.vegvesen
+  },
+  {
+    id: 'maloybrua',
+    title: 'Måløybrua',
+    municipality: 'Kinn',
+    type: 'Bro',
+    src: 'https://kamera.vegvesen.no/public/3000064_1/hls_1_stream_1_orig.m3u8',
+    source: feedSources.vegvesen
+  },
+  {
+    id: 'latefoss',
+    title: 'Låtefoss',
+    municipality: 'Ullensvang',
+    type: 'Vei',
+    src: 'https://kamera.vegvesen.no/public/1229002_1/hls_1_stream_1_orig.m3u8',
+    source: feedSources.vegvesen
+  },
+  {
+    id: 'seljestad',
+    title: 'Seljestad v/Løyning',
+    municipality: 'Ullensvang',
+    type: 'Vei',
+    src: 'https://kamera.vegvesen.no/public/1229048_1/hls_1_stream_1_orig.m3u8',
+    source: feedSources.vegvesen
+  },
+  {
+    id: 'seljestad-2',
+    title: 'Seljestad v/Kontrollstasjon',
+    municipality: 'Ullensvang',
+    type: 'Vei',
+    src: 'https://kamera.vegvesen.no/public/1229023_1/hls_1_stream_1_orig.m3u8',
+    source: feedSources.vegvesen
+  },
+  {
+    id: 'haratunnelen',
+    title: 'Håratunnelen (retning Haugesund)',
+    municipality: 'Ullensvang',
+    type: 'Vei',
+    src: 'https://kamera.vegvesen.no/public/1229024_1/hls_1_stream_1_orig.m3u8',
+    source: feedSources.vegvesen
+  },
+  {
+    id: 'romarheimsdalen',
+    title: 'Romarheimsdalen',
+    longTitle: 'E39 Romarheimsdalen',
+    municipality: 'Alver',
+    type: 'Vei',
+    src: 'https://kamera.vegvesen.no/public/1229020_1/hls_1_stream_1_orig.m3u8',
+    source: feedSources.vegvesen
+  },
+  {
+    id: 'forde-1',
+    title: 'Førde v/Hafstad',
+    longTitle: 'E39 Førde ved Hafstad',
+    municipality: 'Førde',
+    type: 'Vei',
+    src: 'https://kamera.vegvesen.no/public/1429024_1/hls_1_stream_1_orig.m3u8',
+    source: feedSources.vegvesen
+  },
+  {
+    id: 'forde-2',
+    title: 'Førde v/Brulandsvegen',
+    longTitle: 'E39 Førde ved Brulandsvegen',
+    municipality: 'Førde',
+    type: 'Vei',
+    src: 'https://kamera.vegvesen.no/public/1429025_1/hls_1_stream_1_orig.m3u8',
+    source: feedSources.vegvesen
+  },
+  {
+    id: 'naeroydalen',
+    title: 'Nærøydalen',
+    municipality: 'Aurland',
+    type: 'Vei',
+    src: 'https://kamera.vegvesen.no/public/3000005_1/hls_1_stream_1_orig.m3u8',
     source: feedSources.vegvesen
   }
 ]
