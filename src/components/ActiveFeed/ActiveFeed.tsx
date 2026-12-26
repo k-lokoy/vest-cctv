@@ -9,15 +9,58 @@ export const ActiveFeed = function() {
 
   if (store.mode === 'multi') {
     return (
-      <div className="active-feed">
-        <h3>Flervisning</h3>
-        <div className="active-feed__multi">
-          <span>
-            {store.activeFeeds.length === 0
-              ? 'Velg kameraer fra listen'
-              : `${store.activeFeeds.length} kamera${store.activeFeeds.length === 1 ? '' : 'er'} valgt`}
-          </span>
+      <div className="active-feed active-feed--multi">
+        <div className="active-feed__multi-heading">
+          <h3>Aktive kamera</h3>
+          <button
+            className="active-feed__clear"
+            type="button"
+            onClick={() => store.setActiveFeeds([])}
+          >
+            Fjern alle
+          </button>
         </div>
+        {store.activeFeeds.length === 0
+          ? <div className="active-feed__multi-empty">Velg kameraer fra listen</div>
+          : (
+            <ul className="active-feed__multi">
+              {store.activeFeeds.map((activeFeed) => {
+                const telemetry = store.feedTelemetry[activeFeed.id];
+
+                return (
+                  <li className="active-feed__multi-item" key={activeFeed.id}>
+                    <img
+                      className="active-feed__multi-thumb"
+                      src={`/thumbs/${activeFeed.id}.jpg`}
+                      alt={activeFeed.title}
+                    />
+                    <span className="active-feed__multi-title">{activeFeed.title}</span>
+                    <span className="active-feed__multi-details">
+                      <FeedIndicator feedId={activeFeed.id} className="active-feed__multi-status" />
+                      <span className="active-feed__multi-separator" aria-hidden="true">·</span>
+                      <span>{activeFeed.municipality}</span>
+                      {telemetry?.resolution ? (
+                        <>
+                          <span className="active-feed__multi-separator" aria-hidden="true">·</span>
+                          <span>{telemetry.resolution}</span>
+                        </>
+                      ) : null}
+                    </span>
+                    <button
+                      className="active-feed__remove"
+                      type="button"
+                      aria-label={`Fjern ${activeFeed.title}`}
+                      onClick={() => store.setActiveFeeds(
+                        store.activeFeeds.filter((feed) => feed.id !== activeFeed.id)
+                      )}
+                    >
+                      <Icon icon="close" />
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
       </div>
     );
   }
