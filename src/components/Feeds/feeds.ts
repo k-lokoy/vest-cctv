@@ -50,6 +50,7 @@ export const feeds: Feed[] = [
   {
     id: 'straume',
     title: 'Straume',
+    longTitle: 'Straume (ved OBS)',
     municipality: 'Øygarden',
     type: 'Rundkjøring',
     src: 'https://svplive-lh.akamaized.net/hls/live/msl5/20001085/vnytt_qy2WDmHr5pgQxjMuWTbDy/source.m3u8',
@@ -57,7 +58,8 @@ export const feeds: Feed[] = [
   },
   {
     id: 'sotrabrua-ost',
-    title: 'Sotrabrua (retning Sotra)',
+    title: 'Sotrabrua Øst',
+    longTitle: 'Sotrabrua (retning Sotra)',
     municipality: 'Bergen',
     type: 'Bro',
     src: 'https://svplive-lh.akamaized.net/hls/live/msl5/20001088/vnytt_0K3lxIhudMtz1yAfOAnk0/source.m3u8',
@@ -65,7 +67,8 @@ export const feeds: Feed[] = [
   },
   {
     id: 'sotrabrua-vest',
-    title: 'Sotrabrua (retning Bergen)',
+    title: 'Sotrabrua Vest',
+    longTitle: 'Sotrabrua (retning Bergen)',
     municipality: 'Øygarden',
     type: 'Bro',
     src: 'https://kamera.vegvesen.no/public/1229038_2/manifest.m3u8',
@@ -81,7 +84,8 @@ export const feeds: Feed[] = [
   },
   {
     id: 'e16-indre-arna',
-    title: 'E16 Indre Arna',
+    title: 'Indre Arna',
+    longTitle: 'E16 Indre Arna',
     municipality: 'Bergen',
     type: 'Vei',
     src: 'https://kamera.vegvesen.no/public/1229030_1/hls_1_stream_1_orig.m3u8',
@@ -137,7 +141,8 @@ export const feeds: Feed[] = [
   },
   {
     id: 'fv561-knappskog',
-    title: 'Knappskog (retning Kolltveit)',
+    title: 'Knappskog',
+    longTitle: 'Knappskog (retning Kolltveit)',
     municipality: 'Øygarden',
     type: 'Vei',
     src: 'https://kamera.vegvesen.no/public/3001079_1/hls_1_stream_1_orig.m3u8',
@@ -145,7 +150,8 @@ export const feeds: Feed[] = [
   },
   {
     id: 'e39-fjosangerveien-bkk',
-    title: 'E39 Fjøsangerveien v/BKK',
+    title: 'Fjøsangerveien v/BKK',
+    longTitle: 'E39 Fjøsangerveien v/BKK',
     municipality: 'Bergen',
     type: 'Vei',
     src: 'https://kamera.vegvesen.no/public/3000061_1/hls_1_stream_1_orig.m3u8',
@@ -153,7 +159,8 @@ export const feeds: Feed[] = [
   },
   {
     id: 'e39-fjosangerveien',
-    title: 'E39 Fjøsangerveien',
+    title: 'Fjøsangerveien',
+    longTitle: 'E39 Fjøsangerveien',
     municipality: 'Bergen',
     type: 'Vei',
     src: 'https://kamera.vegvesen.no/public/1229029_2/hls_1_stream_1_orig.m3u8',
@@ -161,7 +168,8 @@ export const feeds: Feed[] = [
   },
   {
     id: 'vaagbotn-e39',
-    title: 'E39 Vågbotn',
+    title: 'Vågbotn',
+    longTitle: 'E39 Vågbotn',
     municipality: 'Bergen',
     type: 'Vei',
     src: 'https://kamera.vegvesen.no/public/1229013_1/hls_1_stream_1_orig.m3u8',
@@ -177,7 +185,8 @@ export const feeds: Feed[] = [
   },
   {
     id: 'kleppesto-retning-holmedalen',
-    title: 'Kleppestø (retning Holmedalen)',
+    title: 'Kleppestø',
+    longTitle: 'Kleppestø (retning Holmedalen)',
     municipality: 'Askøy',
     type: 'Vei',
     src: 'https://svplive-lh.akamaized.net/hls/live/msl5/20001088/avavis_mpoykibCSTTtTvs0dargy/source.m3u8',

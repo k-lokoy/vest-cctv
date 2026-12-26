@@ -7,6 +7,7 @@ export type FeedSource = {
 export type Feed = {
   id: string;
   title: string;
+  longTitle?: string;
   src: string;
   municipality: string;
   type: string,

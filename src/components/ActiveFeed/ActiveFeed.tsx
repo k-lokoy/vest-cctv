@@ -30,7 +30,7 @@ export const ActiveFeed = function() {
 
     <div className="active-feed__details">
       <img className="feed-details__thumb" src={`/thumbs/${feed.id}.jpg`} alt={feed.title}/>
-      <span className="feed-details__title">{feed.title}</span>
+      <span className="feed-details__title">{feed.longTitle ?? feed.title}</span>
       <FeedIndicator feedId={feed.id} className="feed-details__status"/>
     </div>
 

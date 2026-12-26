@@ -9,7 +9,7 @@ export const Header = function() {
 
   const title = useMemo(() => {
     if (store.mode === 'single') {
-      return store.activeFeeds[0].title;
+      return store.activeFeeds[0].longTitle ?? store.activeFeeds[0].title;
     }
 
     return `Flervisning (${store.activeFeeds.length} kameraer)`;
