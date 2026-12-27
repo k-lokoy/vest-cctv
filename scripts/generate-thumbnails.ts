@@ -6,7 +6,7 @@ import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import type Hls from "hls.js";
 import { chromium } from "playwright-core";
-import { feeds } from "../src/components/Feeds/feeds.ts";
+import { feeds } from "../src/feeds.ts";
 
 declare global {
   interface Window {

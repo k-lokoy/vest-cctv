@@ -1,4 +1,4 @@
-import type { Feed, FeedSource } from "./types";
+import type { Feed, FeedSource } from "./components/Feeds/types";
 
 type FeedSources = {
   bt: FeedSource;

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useStore } from "../../store/useStore";
-import { feeds } from "./feeds"
+import { feeds } from "../../feeds"
 import './Feeds.css'
 import { FeedIndicator } from "../FeedIndicator/FeedIndicator";
 import type { Feed } from "./types";

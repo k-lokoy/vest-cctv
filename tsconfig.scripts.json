@@ -20,5 +20,5 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["scripts/**/*.ts", "src/components/Feeds/**/*.ts"]
+  "include": ["scripts/**/*.ts", "src/**/*.ts"]
 }

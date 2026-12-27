@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState, type ReactNode } from "react"
 import { StoreContext, type FeedTelemetry, type Mode } from "./StoreContext"
 import type { Feed } from "../components/Feeds/types";
-import { feeds } from "../components/Feeds/feeds";
+import { feeds } from "../feeds";
 
 const ACTIVE_FEEDS_STORAGE_KEY = "activeFeedIds";
 const VIEW_MODE_STORAGE_KEY = "viewMode";
