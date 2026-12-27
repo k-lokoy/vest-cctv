@@ -2,6 +2,8 @@
 
 Vest CCTV is a web-based traffic camera viewer for Vestlandet. It collects live HLS video streams from several local and public sources and presents them in a responsive interface.
 
+![screenshot](screenshot.jpg)
+
 ## Features
 
 - Watch live traffic camera feeds from Vestlandet
