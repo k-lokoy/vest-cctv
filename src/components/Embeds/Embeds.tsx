@@ -6,6 +6,11 @@ import './Embeds.css'
 import { useEffect, useRef, type CSSProperties, type SyntheticEvent } from "react";
 import type { HlsJsAdapter } from "@videojs/hlsjs-video";
 import { Icon } from "../Icon/Icon";
+import {
+  formatResolution,
+  getCurrentLevelBitrate,
+  resumeMediaWhenVisible,
+} from "./playbackUtils";
 
 export const Embeds = function() {
   const store = useStore();
@@ -44,30 +49,7 @@ const Embed = function({feed}: { feed: Feed | undefined }) {
 
   useEffect(() => {
     const handleVisibilityChange = () => {
-      if (document.visibilityState !== 'visible') return;
-
-      const media = mediaRef.current;
-      if (!media) return;
-
-      const liveSyncPosition = media.engine?.liveSyncPosition;
-      const seekable = media.seekable;
-      const seekableEnd = seekable?.length
-        ? seekable.end(seekable.length - 1)
-        : undefined;
-      const livePosition = liveSyncPosition !== null && liveSyncPosition !== undefined
-        && Number.isFinite(liveSyncPosition) && liveSyncPosition >= 0
-        ? liveSyncPosition
-        : seekableEnd;
-
-      if (livePosition !== undefined && Number.isFinite(livePosition)) {
-        media.currentTime = livePosition;
-      }
-
-      if (media.paused) {
-        void media.play().catch((error: unknown) => {
-          console.error('Failed to resume video playback after tab became visible.', error);
-        });
-      }
+      resumeMediaWhenVisible(mediaRef.current, document.visibilityState);
     };
 
     document.addEventListener('visibilitychange', handleVisibilityChange);
@@ -80,16 +62,10 @@ const Embed = function({feed}: { feed: Feed | undefined }) {
     const video = event.currentTarget;
     const media = mediaRef.current;
     const engine = media?.engine;
-    const levelIndex = engine
-      ? engine.currentLevel >= 0 ? engine.currentLevel : engine.loadLevel
-      : -1;
-    const level = levelIndex >= 0 ? engine?.levels[levelIndex] : undefined;
-    const bitrate = formatBitrate(level?.realBitrate || level?.bitrate)
+    const bitrate = getCurrentLevelBitrate(engine)
 
     store.updateFeedTelemetry(feed.id, {
-      resolution: video.videoWidth && video.videoHeight
-        ? `${video.videoHeight}p`
-        : undefined,
+      resolution: formatResolution(video.videoWidth, video.videoHeight),
       bitrate,
     });
   };
@@ -134,9 +110,3 @@ const MultiEmbeds = function() {
     </div>
   ));
 }
-
-const formatBitrate = (bitrate: number | undefined) => {
-  if (bitrate === undefined) return '';
-
-  return `${(bitrate / 1_000_000).toFixed(1)} Mbps`
-};
