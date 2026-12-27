@@ -11,8 +11,8 @@
     "generate-thumbnails": "node scripts/generate-thumbnails.ts"
   },
   "dependencies": {
-    "@videojs/hlsjs-video": "10.9.0",
-    "@videojs/react": "10.9.0",
+    "@videojs/hlsjs-video": "10.10.0",
+    "@videojs/react": "10.10.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
