@@ -2,6 +2,7 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
 import { feeds } from '../../feeds';
 import { StoreProvider } from '../../store/StoreProvider';
+import { Feeds } from '../Feeds/Feeds';
 import { Header } from './Header';
 
 describe('header behavior', () => {
@@ -45,5 +46,20 @@ describe('header behavior', () => {
     expect(screen.getByRole('switch', {
       name: 'Automatisk kamerabytte (kun enkeltvisning)',
     }).hasAttribute('disabled')).toBe(true);
+  });
+
+  test('updates the document title when the selected feed changes', () => {
+    localStorage.setItem('activeFeedIds', feeds[0].id);
+    localStorage.setItem('viewMode', 'single');
+    render(
+      <StoreProvider>
+        <Header />
+        <Feeds />
+      </StoreProvider>,
+    );
+
+    fireEvent.click(screen.getByText('Straume'));
+
+    expect(document.title).toBe('Straume | Vest CCTV');
   });
 });
