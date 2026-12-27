@@ -20,7 +20,8 @@ updates:
     schedule:
       interval: weekly
     groups:
-      actions-minor-and-patch:
+      actions-all-updates:
         update-types:
+          - major
           - minor
           - patch
