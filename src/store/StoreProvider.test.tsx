@@ -71,6 +71,16 @@ describe('StoreProvider', () => {
     );
   });
 
+  test('persists view mode changes', () => {
+    const { result } = renderHook(() => useStore(), { wrapper });
+
+    act(() => {
+      result.current.setMode('multi');
+    });
+
+    expect(localStorage.getItem('viewMode')).toBe('multi');
+  });
+
   test('keeps the first active feed when switching to single view', () => {
     localStorage.setItem('activeFeedIds', `${feeds[1].id}|${feeds[2].id}`);
     localStorage.setItem('viewMode', 'multi');
@@ -101,14 +111,21 @@ describe('StoreProvider', () => {
   });
 
   test('disables auto-switching when switching to multi view', () => {
+    vi.useFakeTimers();
     const { result } = renderHook(() => useStore(), { wrapper });
 
     act(() => {
       result.current.setAutoSwitch(true);
+    });
+
+    expect(vi.getTimerCount()).toBe(1);
+
+    act(() => {
       result.current.setMode('multi');
     });
 
     expect(result.current.autoSwitch).toBe(false);
+    expect(vi.getTimerCount()).toBe(0);
   });
 
   test('advances to the next feed every 30 seconds when auto-switching', () => {
