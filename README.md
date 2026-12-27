@@ -55,6 +55,14 @@ pnpm dev
 
 The development server is served by Vite and prints its local URL in the terminal.
 
+## Tests
+
+Run the business-logic and interaction tests with:
+
+```bash
+pnpm test
+```
+
 ## Build and preview
 
 ```bash
